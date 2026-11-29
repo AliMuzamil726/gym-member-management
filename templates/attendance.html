@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Attendance — Gym Member Management{% endblock %}
+{% block content %}
+<h2>Attendance — {{ today }}</h2>
+
+<h3>Check in a member</h3>
+<form method="post">
+  <label>Member
+    <select name="member_id">
+      {% for m in members %}
+      <option value="{{ m.id }}" {% if m.id in checked_ids %}disabled{% endif %}>{{ m.name }}{% if m.id in checked_ids %} — already checked in{% endif %}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Check in for today</button>
+</form>
+<p class="hint">One check-in per member per day — a second check-in for the same member today is blocked.</p>
+
+<h3>Today's attendance ({{ checked_in|length }})</h3>
+<table>
+  <tr><th>Member</th><th>Phone</th><th>Plan</th><th>Date</th></tr>
+  {% for a in checked_in %}
+  <tr><td>{{ a.member_name }}</td><td>{{ a.phone }}</td><td>{{ a.plan_name }}</td><td>{{ a.date }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">Nobody checked in yet today.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

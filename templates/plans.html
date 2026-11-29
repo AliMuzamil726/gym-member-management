@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Plans — Gym Member Management{% endblock %}
+{% block content %}
+<h2>Membership plans</h2>
+<table>
+  <tr><th>Name</th><th>Duration</th><th>Price</th><th>Actions</th></tr>
+  {% for p in plans %}
+  <tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.duration_months }} month(s)</td>
+    <td>Rs {{ "{:,.0f}".format(p.price) }}</td>
+    <td>
+      <form method="post" action="{{ url_for('delete_plan', plan_id=p.id) }}" onsubmit="return confirm('Delete plan {{ p.name }}?');">
+        <button type="submit" class="link-btn">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No plans yet.</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Add a plan</h3>
+<form method="post">
+  <label>Name <input name="name" required placeholder="e.g. Half-Yearly"></label>
+  <label>Duration (months) <input name="duration_months" type="number" min="1" required value="6"></label>
+  <label>Price (Rs) <input name="price" type="number" min="0" step="0.01" required value="15000"></label>
+  <button type="submit">Add plan</button>
+</form>
+{% endblock %}

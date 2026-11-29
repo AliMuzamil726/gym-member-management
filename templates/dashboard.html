@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Gym Member Management{% endblock %}
+{% block content %}
+<h2>Dashboard — {{ today }}</h2>
+<div class="cards">
+  <div class="card"><strong>{{ total_members }}</strong><span>Total members</span></div>
+  <div class="card"><strong>{{ active_members }}</strong><span>Active members</span></div>
+  <div class="card"><strong>Rs {{ "{:,.0f}".format(revenue) }}</strong><span>Revenue — {{ month_label }}</span></div>
+  <div class="card"><strong>{{ checkins_today }}</strong><span>Check-ins today</span></div>
+</div>
+
+<h3>⚠️ Expiring within 7 days</h3>
+{% if expiring %}
+<table>
+  <tr><th>Member</th><th>Plan</th><th>Expiry date</th></tr>
+  {% for m in expiring %}
+  <tr><td>{{ m.name }}</td><td>{{ m.plan_name }}</td><td>{{ m.expiry_date }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>No memberships expiring in the next 7 days.</p>{% endif %}
+
+<h3>⛔ Already expired</h3>
+{% if expired %}
+<table>
+  <tr><th>Member</th><th>Plan</th><th>Expiry date</th></tr>
+  {% for m in expired %}
+  <tr><td>{{ m.name }}</td><td>{{ m.plan_name }}</td><td>{{ m.expiry_date }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>No expired memberships.</p>{% endif %}
+
+<h3>Recent payments</h3>
+{% if recent_payments %}
+<table>
+  <tr><th>Member</th><th>Amount</th><th>Date</th><th>Method</th></tr>
+  {% for p in recent_payments %}
+  <tr><td>{{ p.member_name }}</td><td>Rs {{ "{:,.0f}".format(p.amount) }}</td><td>{{ p.date }}</td><td>{{ p.method }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>No payments yet.</p>{% endif %}
+<p><a href="{{ url_for('payments') }}">View all payments →</a></p>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Payments — Gym Member Management{% endblock %}
+{% block content %}
+<h2>Fee payments</h2>
+<p><strong>Total collected in {{ month_label }}: Rs {{ "{:,.0f}".format(total_this_month) }}</strong></p>
+
+<h3>Record a payment</h3>
+<form method="post">
+  <label>Member
+    <select name="member_id">
+      {% for m in members %}
+      <option value="{{ m.id }}" {% if member_filter == m.id %}selected{% endif %}>{{ m.name }} — {{ m.phone }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Amount (Rs) <input name="amount" type="number" min="1" step="0.01" required></label>
+  <label>Date <input name="date" type="date" value="{{ today }}"></label>
+  <label>Method
+    <select name="method">
+      <option>Cash</option>
+      <option>JazzCash</option>
+      <option>Easypaisa</option>
+      <option>Bank Transfer</option>
+      <option>Card</option>
+    </select>
+  </label>
+  <button type="submit">Record payment</button>
+</form>
+
+<h3>Payment history {% if member_filter %}(filtered — <a href="{{ url_for('payments') }}">show all</a>){% endif %}</h3>
+<table>
+  <tr><th>Member</th><th>Amount</th><th>Date</th><th>Method</th></tr>
+  {% for p in payments %}
+  <tr><td>{{ p.member_name }}</td><td>Rs {{ "{:,.0f}".format(p.amount) }}</td><td>{{ p.date }}</td><td>{{ p.method }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No payments yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
